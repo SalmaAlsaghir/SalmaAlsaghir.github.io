@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salma Alsaghir</title>
+<meta name="claude:search" content="Personal academic website of Salma Alsaghir, a computer science PhD student. It presents research, publications, tools and contact links in a dark purple webtoon style.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css" rel="stylesheet">
+<style>
+/* ===== theme: dark only, webtoon panels ===== */
+:root{color-scheme:dark;--ink:#07060a;--panel:#100d16;--line:#2b2438;--text:#f4effb;--muted:#a79db8;--violet:#c084fc;--pink:#e879f9;--hand:'Gaegu',cursive;--body:'Bricolage Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--ink);color:var(--text);font:16px/1.65 var(--body);overflow-x:hidden}
+a{color:inherit}a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== navigation ===== -->
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(7,6,10,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:4px;justify-content:center;overflow-x:auto;padding:10px}
+nav a{text-decoration:none;color:var(--muted);padding:5px 14px;border-radius:99px;white-space:nowrap;font-size:14px}
+nav a:hover{background:var(--violet);color:var(--ink)}
+</style>
+<nav><div><a href="#home">home</a><a href="#research">research</a><a href="#code">code</a><a href="#papers">papers</a><a href="#toolbox">toolbox</a><a href="#contact">contact</a></div></nav>
+
+<!-- ===== hero ===== -->
+<style>
+.hero{display:grid;grid-template-columns:1.4fr .9fr;gap:28px;align-items:center;padding-top:64px;padding-bottom:56px}
+h1{font-size:clamp(58px,11vw,112px);line-height:.9;font-weight:800;letter-spacing:-.04em}
+h1 span{display:block;color:var(--violet);text-shadow:5px 5px 0 #3b1d5c}
+.bubble{display:inline-block;position:relative;font:700 22px/1.2 var(--hand);background:var(--text);color:var(--ink);border-radius:50%/45%;padding:14px 30px;margin-bottom:24px;rotate:-2deg}
+.bubble::after{content:"";position:absolute;left:34px;bottom:-11px;border:8px solid transparent;border-top:14px solid var(--text);border-bottom:0}
+.typing{margin-top:22px;font-size:19px;color:var(--muted);min-height:2.6em}
+.typing b{color:var(--pink)}
+.typing i{font-style:normal;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.card{border:3px solid var(--text);background:var(--panel);border-radius:6px;box-shadow:10px 10px 0 var(--violet);rotate:2deg;transition:rotate .25s}
+.card:hover{rotate:0deg}
+.card h2{font:700 24px var(--hand);padding:12px 18px;border-bottom:3px solid var(--text);background:radial-gradient(#c084fc55 1.3px,transparent 1.4px) 0 0/9px 9px}
+.card dl{padding:14px 18px;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}
+.card dt{color:var(--violet);font-weight:600}
+.card p{padding:0 18px 14px;font:400 19px var(--hand);color:var(--muted)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:40px}}
+</style>
+<header class="wrap hero">
+ <div>
+  <div class="bubble">hi, i'm ♡</div>
+  <h1>Salma<span>Alsaghir</span></h1>
+  <p class="typing">first-year CS PhD student at NYU. i work on <b id="topic">blockchain security</b><i>|</i></p>
+ </div>
+ <aside class="card">
+  <h2>✦ character profile</h2>
+  <dl>
+   <dt>class</dt><dd>PhD student, year 1</dd>
+   <dt>guild</dt><dd>SANAD Lab, NYU Abu Dhabi</dd>
+   <dt>current map</dt><dd>New York</dd>
+   <dt>main quest</dt><dd>finding where smart contracts and their analyzers break</dd>
+   <dt>languages</dt><dd>Arabic, English</dd>
+  </dl>
+  <p>security nerd · webtoon enjoyer · professional overthinker</p>
+ </aside>
+</header>
+
+<!-- ===== shared section header ===== -->
+<style>
+section{padding:56px 0;border-top:3px solid var(--line)}
+.ep{font:700 20px var(--hand);color:var(--pink)}
+section h2.t{font-size:clamp(28px,5vw,42px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:28px;text-wrap:balance}
+</style>
+
+<!-- ===== about ===== -->
+<style>
+.about{max-width:66ch;font-size:18px}.about+.about{margin-top:16px;color:var(--muted)}
+.stamp{display:inline-block;margin-top:24px;font:700 22px var(--hand);border:2px dashed var(--violet);border-radius:99px;padding:4px 20px;rotate:-3deg}
+</style>
+<section id="about"><div class="wrap">
+ <p class="ep">about ✦</p>
+ <h2 class="t">security researcher, chronic tinkerer.</h2>
+ <p class="about">hey! i'm a first-year Computer Science PhD student in the NYU Global PhD Program. i like figuring out how things break, especially smart contracts, and building ways to catch it before someone else does.</p>
+ <p class="about">before this i did my B.S. in Computer Engineering at NYU Abu Dhabi (May 2026), where i somehow wandered from quantum sensing to robots to blockchain. this year i'm in New York, and my research home is still SANAD Lab.</p>
+ <div class="stamp">☠︎ chaos, but documented ♡</div>
+</div></section>
+
+<!-- ===== research panels ===== -->
+<style>
+.panels{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.panel{grid-column:span 3;background:var(--panel);border:3px solid var(--text);border-radius:4px;padding:22px}
+.panel.wide{grid-column:span 6;background:radial-gradient(#c084fc33 1.3px,transparent 1.4px) 0 0/10px 10px,var(--panel)}
+.panel small{color:var(--violet);font-weight:600;font-size:13px}
+.panel h3{font-size:21px;line-height:1.25;margin:6px 0 8px}
+.panel p{color:var(--muted);font-size:15px;max-width:68ch}
+@media(max-width:680px){.panel{grid-column:span 6}}
+</style>
+<section id="research"><div class="wrap">
+ <p class="ep">research ♡</p>
+ <h2 class="t">things i've been poking at</h2>
+ <p class="lead">security first, since that's where i'm staying. the rest is how i got here.</p>
+ <div class="panels">
+  <article class="panel"><small>SANAD Lab</small><h3>Smart contract analyzers</h3><p>Empirical study of six security analyzers on real Ethereum contracts, paired with a developer survey on accuracy, false positives and usability.</p></article>
+  <article class="panel"><small>SANAD Lab</small><h3>Flash-loan attack detection</h3><p>Machine learning classifiers for DeFi flash-loan attacks, plus a transaction forensics pipeline that traces how exploits move.</p></article>
+  <article class="panel"><small>SANAD Lab</small><h3>Vulnerability topic discovery</h3><p>Replicated TopicGPT to cluster vulnerability discussions from Ethereum StackExchange using prompting and text embeddings.</p></article>
+  <article class="panel"><small>MoMA Lab · honors research</small><h3>ICS fuzzing benchmarks</h3><p>Studied where industrial control system fuzzing benchmarks fall short and added vulnerable code examples to compare tools better.</p></article>
+  <article class="panel"><small>capstone</small><h3>AI-generated content detection</h3><p>A forensic approach for AI-generated image and text content using feature-based and deep learning methods.</p></article>
+  <article class="panel"><small>eBrain Lab</small><h3>Open-vocabulary robot vision</h3><p>Benchmarked GroundingDINO, OWL-ViT and YOLO-World and connected them to ROS 2 for natural language object queries.</p></article>
+  <article class="panel wide"><small>Center for Quantum and Topological Systems</small><h3>Quantum sensing</h3><p>Diamond-based quantum sensing and light-activated dynamic nuclear polarization.</p></article>
+ </div>
+</div></section>
+
+<!-- ===== code: public repositories ===== -->
+<style>
+.repos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.repo{border:3px solid var(--text);border-radius:6px;background:var(--panel);box-shadow:8px 8px 0 var(--violet);display:flex;flex-direction:column}
+.repo svg{width:100%;height:auto;border-bottom:3px solid var(--text);background:radial-gradient(#c084fc44 1.3px,transparent 1.4px) 0 0/10px 10px}
+.repo svg rect{fill:var(--ink);stroke:var(--text);stroke-width:2}
+.repo svg text{fill:var(--text);font:700 17px var(--hand);text-anchor:middle}
+.repo svg path{stroke:var(--pink);stroke-width:2.5;fill:none;stroke-dasharray:6 5;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+.repo div{padding:18px 20px 22px}
+.repo small{color:var(--violet);font-weight:600}
+.repo h3{font-size:21px;line-height:1.25;margin:6px 0 8px}
+.repo p{color:var(--muted);font-size:15px;margin-bottom:10px}
+@media(max-width:720px){.repos{grid-template-columns:1fr}}
+</style>
+<section id="code"><div class="wrap">
+ <p class="ep">code ✦</p>
+ <h2 class="t">stuff you can actually run</h2>
+ <div class="repos">
+  <article class="repo">
+   <svg viewBox="0 0 400 170" role="img" aria-label="Two implementations reading the same account storage slot">
+    <rect x="20" y="20" width="130" height="44" rx="8"/><text x="85" y="48">code A writes</text>
+    <rect x="250" y="20" width="130" height="44" rx="8"/><text x="315" y="48">code B reads</text>
+    <rect x="135" y="108" width="130" height="44" rx="8"/><text x="200" y="136">same slot 0</text>
+    <path d="M85 64 C85 100 100 130 135 130"/><path d="M265 130 C300 130 315 100 315 64"/>
+    <text x="200" y="48">( ⊙_⊙ )</text>
+   </svg>
+   <div><small>course project · fall 2026</small><h3>EIP-7702 redelegation security</h3><p>What happens to storage and permissions when an account switches its delegated code. Foundry tests, a 300-block mainnet pilot and a review of how Coinbase and MetaMask handle it.</p><a href="https://github.com/SalmaAlsaghir/eip7702-redelegation-security" target="_blank" rel="noreferrer">view code ↗</a></div>
+  </article>
+  <article class="repo">
+   <svg viewBox="0 0 400 170" role="img" aria-label="Untrusted input traced to a database query">
+    <rect x="15" y="63" width="110" height="44" rx="8"/><text x="70" y="91">user input</text>
+    <rect x="160" y="63" width="80" height="44" rx="8"/><text x="200" y="91">your app</text>
+    <rect x="275" y="63" width="110" height="44" rx="8"/><text x="330" y="91">SQL query</text>
+    <path d="M125 85 H160"/><path d="M240 85 H275"/>
+    <text x="200" y="35">no sanitizer?</text><text x="200" y="145">caught (¬‿¬)</text>
+   </svg>
+   <div><small>course project · 2024</small><h3>Taint analysis for React and Django</h3><p>A static analyzer that follows untrusted input to catch SQL injection, XSS and command injection.</p><a href="https://github.com/SalmaAlsaghir/Taint_Analysis_Tool_Final_Project" target="_blank" rel="noreferrer">view code ↗</a></div>
+  </article>
+ </div>
+</div></section>
+
+<!-- ===== comic break: original security memes ===== -->
+<style>
+.lead{color:var(--muted);margin:-18px 0 28px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.strip figure{border:3px solid var(--text);border-radius:4px;background:var(--panel);padding:18px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:190px}
+.strip figcaption{font:700 21px/1.2 var(--hand)}
+.face{font-size:26px;color:var(--violet);white-space:nowrap}
+.strip figure:last-child .face{animation:shake .5s infinite;color:var(--pink)}
+@keyframes shake{25%{translate:-3px}75%{translate:3px}}
+.vault{margin-top:28px;border:2px dashed var(--violet);border-radius:14px;padding:22px;text-align:center}
+.vault output{display:block;font:700 34px var(--hand);color:var(--pink)}
+.vault button{font:600 15px var(--body);background:var(--violet);color:var(--ink);border:0;border-radius:99px;padding:11px 24px;cursor:pointer;box-shadow:0 5px 0 #6b3aa0}
+.vault button:active{translate:0 4px;box-shadow:0 1px 0 #6b3aa0}
+.vault p{color:var(--muted);margin-top:12px;min-height:1.7em;font-size:14px}
+@media(max-width:680px){.strip{grid-template-columns:1fr}}
+</style>
+<section id="break"><div class="wrap">
+ <p class="ep">intermission ☕</p>
+ <h2 class="t">a short documentary about my field</h2>
+ <div class="strip">
+  <figure><figcaption>the analyzer: "0 issues found"</figcaption><div class="face">( •̀ ᴗ •́ )و</div><small>ship it!!</small></figure>
+  <figure><figcaption>one (1) stranger with a flash loan</figcaption><div class="face">( ͡° ͜ʖ ͡°)</div><small>interesting contract you have there</small></figure>
+  <figure><figcaption>me, reading the transaction trace</figcaption><div class="face">(╯°□°)╯︵ ┻━┻</div><small>it was ONE line</small></figure>
+ </div>
+ <div class="vault">
+  <p>totally safe vault. please do not reenter.</p>
+  <output id="bal">100 ✦</output>
+  <button id="drain" type="button">withdraw(10)</button>
+  <p id="msg" aria-live="polite">it sends the money first and updates your balance later. what could go wrong</p>
+ </div>
+</div></section>
+
+<!-- ===== publications ===== -->
+<style>
+.paper{display:grid;grid-template-columns:70px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.paper>b{color:var(--violet);font:700 28px var(--hand)}
+.paper h3{font-size:19px;line-height:1.35}.paper h3 a{text-decoration-color:var(--violet);text-underline-offset:4px}
+.paper p{color:var(--muted);font-size:14px}.paper strong{color:var(--text)}
+@media(max-width:500px){.paper{grid-template-columns:1fr;gap:4px}}
+</style>
+<section id="papers"><div class="wrap">
+ <p class="ep">papers ✦</p>
+ <h2 class="t">serious-looking things</h2>
+ <p class="lead">some of that poking turned into papers.</p>
+ <div class="paper"><b>2026</b><div><h3><a href="https://doi.org/10.48550/arXiv.2603.00890" target="_blank" rel="noreferrer">Where Do Smart Contract Security Analyzers Fall Short?</a></h3><p>T. Abdelaziz, <strong>S. Alsaghir</strong>, K. Ali</p><p>International Conference on Mining Software Repositories (MSR 2026)</p></div></div>
+ <div class="paper"><b>2025</b><div><h3><a href="https://doi.org/10.1063/5.0226051" target="_blank" rel="noreferrer">Dynamic nuclear polarization: State of the art and future possibilities with light activation</a></h3><p>A. Javed, R. Jabbour, S. V. Sadasivan, <strong>S. Alsaghir</strong>, A. Alhussni, M. Jhamnani, A. Equbal</p><p>Chemical Physics Reviews, 6(2)</p></div></div>
+</div></section>
+
+<!-- ===== toolbox and teaching ===== -->
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:12px}
+.tools span{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:10px 16px;transition:translate .2s,rotate .2s}
+.tools span:hover{translate:0 -5px;rotate:-3deg;border-color:var(--violet)}
+.tools i{font-size:22px;color:var(--violet)}
+.side{list-style:none;margin-top:36px;color:var(--muted)}.side li{padding:4px 0}.side b{color:var(--text)}
+</style>
+<section id="toolbox"><div class="wrap">
+ <p class="ep">toolbox ♡</p>
+ <h2 class="t">things i occasionally argue with</h2>
+ <div class="tools">
+  <span><i class="devicon-python-plain"></i>Python</span><span><i class="devicon-cplusplus-plain"></i>C / C++</span><span><i class="devicon-solidity-plain"></i>Solidity</span><span><i class="devicon-javascript-plain"></i>JavaScript</span><span><i class="devicon-pytorch-original"></i>PyTorch</span><span><i class="devicon-tensorflow-original"></i>TensorFlow</span><span><i class="devicon-git-plain"></i>Git</span><span><i class="devicon-linux-plain"></i>Linux</span><span><i class="devicon-ros-original"></i>ROS 2</span>
+ </div>
+ <ul class="side">
+  <li><b>Teaching assistant</b>, Computer Organization and Architecture, NYUAD (2025 to 2026)</li>
+  <li><b>Computer Engineering representative</b>, NYUAD Student Government (2025 to 2026)</li>
+  <li><b>Team leader</b>, AI for Good Sandbox, NYUAD (2025)</li>
+ </ul>
+</div></section>
+
+<!-- ===== contact and footer ===== -->
+<style>
+#contact{text-align:center}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btns a{text-decoration:none;font-weight:600;border:2px solid var(--violet);border-radius:99px;padding:10px 24px}
+.btns a:hover,.btns a.main{background:var(--violet);color:var(--ink)}
+footer{text-align:center;padding:32px 20px;color:var(--muted);font:400 20px var(--hand)}
+</style>
+<section id="contact"><div class="wrap">
+ <p class="ep">to be continued...</p>
+ <h2 class="t">want to talk research?</h2>
+ <div class="btns"><a class="main" href="mailto:saa9125@nyu.edu">saa9125@nyu.edu</a><a href="https://github.com/SalmaAlsaghir" target="_blank" rel="noreferrer">GitHub</a><a href="http://www.linkedin.com/in/salma-alsaghir" target="_blank" rel="noreferrer">LinkedIn</a></div>
+</div></section>
+<footer>(づ｡◕‿‿◕｡)づ made with code, caffeine and questionable amounts of ✦</footer>
+
+<!-- ===== rotating research topic ===== -->
+<script>
+// list of topics shown in the hero line
+const topics=["blockchain security","smart contract security","program analysis","fuzzing","cybersecurity"];
+let i=0;
+// swap the topic every 2.2s, skipped if the viewer prefers less motion
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
+  setInterval(()=>{i=(i+1)%topics.length;document.getElementById("topic").textContent=topics[i]},2200);
+</script>
+<!-- ===== motion and tap feedback ===== -->
+<style>
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--pink);transform-origin:left;transform:scaleX(0);z-index:9}
+.pop{animation:pop .5s cubic-bezier(.2,.9,.3,1.4) backwards}
+@keyframes pop{from{translate:0 34px;scale:.96}}
+.panel{transition:translate .2s,box-shadow .2s}
+.panel:hover{translate:-3px -3px;box-shadow:7px 7px 0 var(--violet)}
+.hero .bubble{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -7px}}
+.spark{position:fixed;pointer-events:none;color:var(--pink);z-index:10;animation:fly .7s ease-out forwards}
+@keyframes fly{to{translate:var(--x) var(--y);opacity:0;rotate:180deg}}
+</style>
+<div id="bar"></div>
+<script>
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// short vibration, only on devices that support it
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+// scatter little symbols from where the viewer tapped
+function burst(x,y){
+  if(calm)return;
+  for(let k=0;k<6;k++){
+    const e=document.createElement("span");
+    e.className="spark";e.textContent=k%2?"✦":"♡";
+    e.style.cssText=`left:${x}px;top:${y}px;--x:${Math.cos(k)*50}px;--y:${Math.sin(k)*50}px`;
+    document.body.append(e);setTimeout(()=>e.remove(),700);
+  }
+}
+addEventListener("click",e=>{if(e.clientX||e.clientY)burst(e.clientX,e.clientY);if(e.target.closest("a,button"))buzz(12)});
+
+// reading progress bar
+addEventListener("scroll",()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  document.getElementById("bar").style.transform=`scaleX(${max>0?scrollY/max:0})`;
+},{passive:true});
+
+// panels pop in as they scroll into view (they stay visible without this)
+if(!calm){
+  const io=new IntersectionObserver(list=>list.forEach(v=>{
+    if(v.isIntersecting){v.target.classList.add("pop");io.unobserve(v.target);
+      v.target.addEventListener("animationend",()=>v.target.classList.remove("pop"),{once:true})}
+  }),{threshold:.15});
+  document.querySelectorAll(".panel,.repo,.strip figure,.paper,.tools span").forEach(e=>io.observe(e));
+}
+
+// reentrancy joke: each click drains the vault faster
+let bal=100,n=0;
+const lines=["withdrawn. balance update pending...","wait, why is it calling back","reentered. reentered again.","the vault would like to speak to an auditor"];
+document.getElementById("drain").addEventListener("click",e=>{
+  const b=e.currentTarget,msg=document.getElementById("msg");
+  if(bal<=0){bal=100;n=0;b.textContent="withdraw(10)";msg.textContent="redeployed. same bug, obviously."}
+  else{
+    bal=Math.max(0,bal-10*++n);
+    msg.textContent=bal?lines[Math.min(n-1,3)]:"drained. checks, effects, THEN interactions <3";
+    if(!bal){b.textContent="redeploy vault";buzz([40,60,90])}
+  }
+  document.getElementById("bal").textContent=bal+" ✦";
+});
+</script>
+<!-- ===== tabs: show one view at a time ===== -->
+<style>
+nav a[aria-current="page"]{background:var(--violet);color:var(--ink);font-weight:600}
+[hidden]{display:none!important}
+.hero+style+section,section.first{border-top:0}
+</style>
+<script>
+// which tab each block belongs to; contact and footer show on every tab
+const views={home:["header.hero","#about","#break"],research:["#research"],code:["#code"],papers:["#papers"],toolbox:["#toolbox"]};
+function show(){
+  const h=location.hash.slice(1), tab=views[h]?h:(h==="contact"?current:"home");
+  current=tab;
+  for(const [name,list] of Object.entries(views))
+    list.forEach(q=>{const el=document.querySelector(q);el.hidden=name!==tab;el.classList.toggle("first",tab!=="home")});
+  document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+tab?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  if(h==="contact")document.getElementById("contact").scrollIntoView();
+  else scrollTo({top:0,behavior:"instant"});
+}
+let current="home";
+addEventListener("hashchange",show);
+show();
+</script>
+</body>
+</html>
