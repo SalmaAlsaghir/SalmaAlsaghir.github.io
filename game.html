@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the Exploit</title>
+<style>
+/* ===== theme, matches the main site ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07060a;color:#f4effb;font:16px/1.6 system-ui,sans-serif;color-scheme:dark}
+main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+a{color:#c084fc}
+h1{font-size:clamp(30px,8vw,48px);line-height:1;margin:18px 0 6px}
+.panel{border:3px solid #f4effb;border-radius:6px;background:#100d16;box-shadow:8px 8px 0 #c084fc;padding:18px;margin:22px 0}
+.bubble{background:#f4effb;color:#07060a;border-radius:18px;padding:10px 16px;font-weight:600;display:inline-block}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid #e879f9}
+
+/* ===== code lines and answers ===== */
+.code{margin-top:14px;overflow-x:auto;font:13px/1.5 ui-monospace,monospace}
+.code button{display:block;width:100%;min-width:max-content;text-align:left;white-space:pre;font:inherit;background:none;border:0;padding:3px 8px;border-radius:4px}
+.code button:hover{background:#2b2438}
+.code .bad{background:#7f1d4e}
+.code .miss{opacity:.4}
+.opt{display:block;width:100%;text-align:left;background:none;border:2px solid #2b2438;border-radius:12px;padding:10px 14px;margin-top:10px}
+.opt:hover{border-color:#c084fc}
+.go{background:#c084fc;color:#07060a;border:0;border-radius:99px;padding:10px 22px;font-weight:700;margin-top:14px}
+#say{margin-top:14px;color:#e879f9;min-height:1.6em}
+.shake{animation:shake .3s 2}
+@keyframes shake{25%{translate:-6px}75%{translate:6px}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<main>
+ <a href="index.html">← back to my site</a>
+ <h1>spot the exploit ✦</h1>
+ <p>read the contract, tap the line that gets you robbed, then pick the fix.</p>
+ <div id="stage"></div>
+ <p id="say" role="status"></p>
+</main>
+
+<script>
+// ===== level data: add new levels to this list =====
+const levels=[{
+  name:"episode 1: the candy vault",
+  story:"you made a vault where people store ETH. a stranger just deployed a very friendly contract (¬‿¬)",
+  code:[
+    "contract CandyVault {",
+    "  mapping(address => uint256) public balance;",
+    "",
+    "  function deposit() external payable {",
+    "    balance[msg.sender] += msg.value;",
+    "  }",
+    "",
+    "  function withdraw() external {",
+    "    uint256 amount = balance[msg.sender];",
+    "    require(amount > 0, \"empty\");",
+    "    (bool ok, ) = msg.sender.call{value: amount}(\"\");",
+    "    require(ok);",
+    "    balance[msg.sender] = 0;",
+    "  }",
+    "}"
+  ],
+  bad:[10,12], // line indexes that count as finding the bug
+  hint:"think about who gets to run code, and what the vault still believes at that moment.",
+  fixes:[
+    {text:"require(msg.sender == tx.origin)",why:"blocks honest smart wallets, and EIP-7702 broke the old assumption behind this check."},
+    {text:"move balance[msg.sender] = 0 above the call",right:true},
+    {text:"send amount - 1 instead",why:"now they rob you slightly slower."}
+  ],
+  win:"checks, effects, THEN interactions. the stranger calls back and finds a balance of zero. this bug is called reentrancy."
+}];
+
+// ===== game engine =====
+const stage=document.getElementById("stage"), say=document.getElementById("say");
+let at=0, tries=0;
+
+// vibrate on supported devices only
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+// small helper to create an element with a class and text
+function make(tag,cls,text){const e=document.createElement(tag);e.className=cls||"";if(text!==undefined)e.textContent=text;return e}
+
+// draw the current level
+function load(){
+  const L=levels[at];tries=0;say.textContent="";stage.textContent="";
+  const panel=make("section","panel"), code=make("div","code");
+  panel.append(make("h2","",L.name),make("p","bubble",L.story),code);
+  L.code.forEach((line,i)=>{
+    const b=make("button","",line||" ");b.type="button";
+    b.onclick=()=>pick(i,b,panel,code);code.append(b);
+  });
+  stage.append(panel);
+}
+
+// player taps a line of code
+function pick(i,button,panel,code){
+  const L=levels[at];
+  if(!L.bad.includes(i)){
+    button.classList.add("miss");buzz(40);
+    say.textContent=++tries>1?"hint: "+L.hint:"not that one. the stranger is still smiling.";
+    return;
+  }
+  L.bad.forEach(n=>code.children[n].classList.add("bad"));
+  [...code.children].forEach(b=>b.disabled=true);
+  say.textContent="found it. the ETH leaves before the vault updates its books. now fix it:";
+  L.fixes.forEach(f=>{
+    const b=make("button","opt",f.text);b.type="button";
+    b.onclick=()=>fix(f,panel);panel.append(b);
+  });
+}
+
+// player chooses a fix
+function fix(f,panel){
+  const L=levels[at];
+  if(!f.right){
+    say.textContent=f.why;buzz([40,40,40]);
+    panel.classList.remove("shake");void panel.offsetWidth;panel.classList.add("shake");
+    return;
+  }
+  buzz(80);say.textContent=L.win+" ♡";
+  panel.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+  const next=make("button","go",at<levels.length-1?"next episode":"play again");next.type="button";
+  next.onclick=()=>{at=(at+1)%levels.length;load();scrollTo(0,0)};
+  panel.append(next);
+}
+load();
+</script>
+</body>
+</html>
